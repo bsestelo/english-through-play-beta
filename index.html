@@ -829,7 +829,7 @@ globalThis.createTicoPlayer = function createTicoPlayer(options) {
    This review uses neither durable history nor a learner profile. */
 globalThis.createTicoTurn = function createTicoTurn({
    player, cue, mode, view, finish, observe=()=>{},
-   timer = {set:setTimeout, clear:clearTimeout, now:()=>performance.now()}
+   timer = {set:(fn,ms)=>setTimeout(fn,ms), clear:id=>clearTimeout(id), now:()=>performance.now()}
 }) {
   const target = PlaySpec.cues[cue].recipient
   if(!['intro','guided','open'].includes(mode) || (mode==='intro') !== (target===null))
